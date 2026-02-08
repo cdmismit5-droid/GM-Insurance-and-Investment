@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="gu" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GM Insurance and Investment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap');
+    
+    .gujarati-text {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+    }
+    
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+    }
+    
+    .shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .stat-card {
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gujarati-text">
+  <div id="app-container" class="w-full h-full overflow-auto gradient-bg"><!-- Hero Section -->
+   <header class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full filter blur-3xl"></div>
+     <div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 py-8"><!-- Logo & Company Name -->
+     <div class="flex items-center justify-center mb-8">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 gold-gradient rounded-xl flex items-center justify-center shadow-lg">
+        <svg class="w-8 h-8 text-slate-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 10 12 6.16-1.26 10-6.45 10-12V7l-10-5zm0 2.18l8 4v8.82c0 4.53-3.13 8.67-8 9.88-4.87-1.21-8-5.35-8-9.88V8.18l8-4z" /> <path d="M12 6.5L6 9.5v5c0 3.04 2.11 5.83 6 6.93 3.89-1.1 6-3.89 6-6.93v-5l-6-3zm0 2.33l4 2v3.67c0 2.02-1.4 3.87-4 4.63-2.6-.76-4-2.61-4-4.63v-3.67l4-2z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="company-name" class="text-2xl md:text-3xl font-bold text-white">GM Insurance and Investment</h1>
+        <p class="text-amber-400 text-sm">સુરક્ષા અને સમૃદ્ધિનો સંગમ</p>
+       </div>
+      </div>
+     </div><!-- Main Hero Content -->
+     <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-500/30 rounded-full px-4 py-2 mb-4"><span class="text-2xl">🇮🇳</span> <span id="main-headline" class="text-amber-400 font-semibold">ભારતમાં પ્રથમવાર</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 float-animation"><span id="plan-name" class="gold-gradient bg-clip-text text-transparent">ઈક્વિટી લિંક્ડ ટર્મ પ્લાન</span> <span class="text-3xl md:text-4xl ml-2">📈</span></h2>
+      <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">હવે મેળવો સુરક્ષા અને સમૃદ્ધિનો અનોખો સંગમ!<br><span class="text-amber-400">નાની ઉંમરે ઓછું પ્રીમિયમ, ઊંચું વીમા રક્ષણ અને સાથે આકર્ષક વળતર.</span></p>
+     </div><!-- Key Stats Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <div class="stat-card card-gradient rounded-2xl p-6 border border-white/10">
+       <div class="text-4xl mb-3">
+        ⏱️
+       </div>
+       <div class="text-amber-400 text-sm mb-1">
+        પ્રીમિયમ ટર્મ
+       </div>
+       <div class="text-3xl font-bold text-white">
+        માત્ર ૧૨ વર્ષ
+       </div>
+      </div>
+      <div class="stat-card card-gradient rounded-2xl p-6 border border-white/10">
+       <div class="text-4xl mb-3">
+        🛡️
+       </div>
+       <div class="text-amber-400 text-sm mb-1">
+        કવરેજ
+       </div>
+       <div class="text-3xl font-bold text-white">
+        ૭૫ વર્ષ સુધી
+       </div>
+      </div>
+      <div class="stat-card card-gradient rounded-2xl p-6 border border-white/10 pulse-glow">
+       <div class="text-4xl mb-3">
+        💰
+       </div>
+       <div class="text-amber-400 text-sm mb-1">
+        SIP શરૂઆત
+       </div>
+       <div class="text-3xl font-bold text-white">
+        ₹8,982/-
+       </div>
+       <div class="text-slate-400 text-sm">
+        માસિક
+       </div>
+      </div>
+     </div>
+    </div>
+   </header><!-- Insurance Coverage Section -->
+   <section class="py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-10">
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">🛡️ વીમા કવચની વિગતો</h3>
+      <p class="text-slate-400">સંપૂર્ણ સુરક્ષા, સંપૂર્ણ શાંતિ</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><!-- Natural Death -->
+      <div class="card-gradient rounded-2xl p-6 border border-white/10 flex items-center gap-4">
+       <div class="feature-icon bg-blue-500/20 text-blue-400">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <div class="text-slate-400 text-sm">
+         કુદરતી અવસાન
+        </div>
+        <div class="text-2xl font-bold text-white">
+         ₹ ૧ કરોડ
+        </div>
+       </div>
+       <div class="text-4xl">
+        💙
+       </div>
+      </div><!-- Accidental Death -->
+      <div class="card-gradient rounded-2xl p-6 border border-white/10 flex items-center gap-4">
+       <div class="feature-icon bg-red-500/20 text-red-400">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <div class="text-slate-400 text-sm">
+         અકસ્માતે અવસાન
+        </div>
+        <div class="text-2xl font-bold text-white">
+         ₹ ૨ કરોડ
+        </div>
+       </div>
+       <div class="text-4xl">
+        🚨
+       </div>
+      </div><!-- Permanent Disability -->
+      <div class="card-gradient rounded-2xl p-6 border border-white/10 flex items-center gap-4">
+       <div class="feature-icon bg-purple-500/20 text-purple-400">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2zm0-2h2V7h-2v7z" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <div class="text-slate-400 text-sm">
+         આકસ્મિક કાયમી અપંગતા
+        </div>
+        <div class="text-2xl font-bold text-white">
+         ₹ ૧ કરોડ
+        </div>
+       </div>
+       <div class="text-4xl">
+        ♿
+       </div>
+      </div><!-- Public Transport -->
+      <div class="card-gradient rounded-2xl p-6 border border-amber-500/30 flex items-center gap-4 bg-gradient-to-r from-amber-500/10 to-transparent">
+       <div class="feature-icon bg-amber-500/20 text-amber-400">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <div class="text-slate-400 text-sm">
+         પબ્લિક ટ્રાન્સપોર્ટ અકસ્માત
+        </div>
+        <div class="text-2xl font-bold text-amber-400">
+         ₹ ૩ કરોડ
+        </div>
+       </div>
+       <div class="text-4xl">
+        🚌
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Investment Benefits Section -->
+   <section class="py-12 px-4 bg-gradient-to-b from-transparent via-amber-500/5 to-transparent">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-10">
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">💰 રોકાણના ફાયદા</h3>
+      <p class="text-slate-400">તમારા પૈસા, તમારું ભવિષ્ય</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-gradient rounded-2xl p-6 border border-white/10 text-center">
+       <div class="text-5xl mb-4">
+        📊
+       </div>
+       <h4 class="text-xl font-bold text-white mb-2">ઇક્વિટી લિંક્ડ ફંડ</h4>
+       <p class="text-slate-400">લાંબા ગાળે ઊંચું વળતર</p>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 border border-white/10 text-center">
+       <div class="text-5xl mb-4">
+        🏦
+       </div>
+       <h4 class="text-xl font-bold text-white mb-2">આંશિક ઉપાડ</h4>
+       <p class="text-slate-400">૬ વર્ષ પછી સુવિધા ઉપલબ્ધ</p>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 border border-green-500/30 text-center bg-gradient-to-b from-green-500/10 to-transparent">
+       <div class="text-5xl mb-4">
+        ✅
+       </div>
+       <h4 class="text-xl font-bold text-green-400 mb-2">ટેક્સ બેનિફિટ</h4>
+       <p class="text-slate-400">80C હેઠળ કરમુક્તિ<br>
+        + મેચ્યોરિટી ટેક્સ ફ્રી</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Maturity Calculator Section -->
+   <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-10">
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">📊 મેચ્યોરિટી અંદાજ</h3>
+      <p class="text-slate-400">(ઉંમર ૩૫ વર્ષ માટે)</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="card-gradient rounded-2xl p-8 border border-blue-500/30 text-center">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-500/20 mb-4"><span class="text-3xl font-bold text-blue-400">12%</span>
+       </div>
+       <div class="text-slate-400 mb-2">
+        રિટર્ન પર
+       </div>
+       <div class="text-3xl md:text-4xl font-bold text-white mb-2">
+        ₹ ૨.૪૭ કરોડ
+       </div>
+       <div class="text-slate-500 text-sm">
+        આશરે
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-8 border border-amber-500/30 text-center bg-gradient-to-b from-amber-500/10 to-transparent">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-500/20 mb-4"><span class="text-3xl font-bold text-amber-400">15%</span>
+       </div>
+       <div class="text-slate-400 mb-2">
+        રિટર્ન પર
+       </div>
+       <div class="text-3xl md:text-4xl font-bold text-amber-400 mb-2">
+        ₹ ૬.૨૩ કરોડ
+       </div>
+       <div class="text-slate-500 text-sm">
+        આશરે
+       </div>
+      </div>
+     </div>
+     <p class="text-center text-slate-500 text-sm mt-6 italic">*(રિટર્ન માર્કેટના જોખમોને આધીન છે)*</p>
+    </div>
+   </section><!-- Eligibility Section -->
+   <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="card-gradient rounded-2xl p-6 border border-white/10 flex flex-col md:flex-row items-center gap-4">
+      <div class="text-5xl">
+       👥
+      </div>
+      <div class="text-center md:text-left">
+       <h4 class="text-xl font-bold text-white mb-1">પાત્રતા</h4>
+       <p class="text-slate-300">કોઈપણ <span class="text-amber-400 font-semibold">ભારતીય નાગરિક</span> તથા <span class="text-amber-400 font-semibold">NRI</span> પણ આ પ્લાન લઈ શકે છે.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="gold-gradient rounded-3xl p-8 md:p-10 text-center relative overflow-hidden">
+      <div class="absolute inset-0 shimmer"></div>
+      <div class="relative">
+       <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">📞 વધુ માહિતી માટે સંપર્ક કરો</h3>
+       <p class="text-slate-800 mb-6">અમે તમારી સેવામાં હાજર છીએ</p>
+       <div class="bg-white/90 rounded-2xl p-6 mb-6">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+         <div class="text-center">
+          <div class="text-4xl mb-2">
+           📍
+          </div>
+          <p id="address" class="text-slate-700 text-sm md:text-base">૧૫૪, માનસરોવર શિવધારા સોસાયટી,<br>
+            વિભાગ-૪, સાવલિયા સર્કલ પાસે,<br>
+            યોગી ચોક, સુરત</p>
+         </div>
+         <div class="hidden md:block w-px h-20 bg-slate-300"></div>
+         <div class="text-center">
+          <div class="text-4xl mb-2">
+           📱
+          </div><a id="phone-link" href="tel:9879258394" class="text-3xl md:text-4xl font-bold text-slate-900 hover:text-amber-600 transition-colors"> <span id="phone-number">9879258394</span> </a>
+          <p class="text-slate-600 text-sm mt-1">ક્લિક કરો કૉલ કરવા માટે</p>
+         </div>
+        </div>
+       </div><a href="tel:9879258394" class="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-800 transition-all hover:scale-105 shadow-lg">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </svg> અત્યારે જ કૉલ કરો </a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-4 border-t border-white/10">
+    <div class="max-w-4xl mx-auto text-center">
+     <p class="text-slate-500 text-sm">© 2024 GM Insurance and Investment. All rights reserved.<br><span class="text-slate-600">Insurance is subject to terms and conditions. Investment returns are subject to market risks.</span></p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      company_name: 'GM Insurance and Investment',
+      main_headline: 'ભારતમાં પ્રથમવાર',
+      plan_name: 'ઈક્વિટી લિંક્ડ ટર્મ પ્લાન',
+      phone_number: '9879258394',
+      address: '૧૫૪, માનસરોવર શિવધારા સોસાયટી, વિભાગ-૪, સાવલિયા સર્કલ પાસે, યોગી ચોક, સુરત',
+      primary_color: '#f59e0b',
+      secondary_color: '#1e3a5f',
+      text_color: '#ffffff',
+      accent_color: '#fbbf24',
+      bg_color: '#0f172a',
+      font_family: 'Noto Sans Gujarati',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      // Update company name
+      const companyNameEl = document.getElementById('company-name');
+      if (companyNameEl) {
+        companyNameEl.textContent = config.company_name || defaultConfig.company_name;
+      }
+
+      // Update main headline
+      const mainHeadlineEl = document.getElementById('main-headline');
+      if (mainHeadlineEl) {
+        mainHeadlineEl.textContent = config.main_headline || defaultConfig.main_headline;
+      }
+
+      // Update plan name
+      const planNameEl = document.getElementById('plan-name');
+      if (planNameEl) {
+        planNameEl.textContent = config.plan_name || defaultConfig.plan_name;
+      }
+
+      // Update phone number
+      const phoneNumberEl = document.getElementById('phone-number');
+      const phoneLinkEl = document.getElementById('phone-link');
+      const phoneNum = config.phone_number || defaultConfig.phone_number;
+      if (phoneNumberEl) {
+        phoneNumberEl.textContent = phoneNum;
+      }
+      if (phoneLinkEl) {
+        phoneLinkEl.href = `tel:${phoneNum}`;
+      }
+
+      // Update address
+      const addressEl = document.getElementById('address');
+      if (addressEl) {
+        const addr = config.address || defaultConfig.address;
+        addressEl.innerHTML = addr.replace(/,\s*/g, ',<br>');
+      }
+
+      // Update colors
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const bgColor = config.bg_color || defaultConfig.bg_color;
+
+      document.documentElement.style.setProperty('--primary-color', primaryColor);
+      document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+      document.documentElement.style.setProperty('--text-color', textColor);
+
+      // Update font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${fontFamily}, 'Noto Sans Gujarati', sans-serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.bg_color || defaultConfig.bg_color,
+            set: (value) => {
+              config.bg_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ bg_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['company_name', config.company_name || defaultConfig.company_name],
+        ['main_headline', config.main_headline || defaultConfig.main_headline],
+        ['plan_name', config.plan_name || defaultConfig.plan_name],
+        ['phone_number', config.phone_number || defaultConfig.phone_number],
+        ['address', config.address || defaultConfig.address]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca83e076651493a',t:'MTc3MDUyMzQ2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
